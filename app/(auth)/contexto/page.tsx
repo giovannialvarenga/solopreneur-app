@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { Suspense, useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { MOCK_CONTEXT_AREAS, MOCK_SERVICES } from '@/lib/mock-data'
@@ -28,7 +28,7 @@ const TABS = [
   { id: 'artefatos', label: 'Artefatos' },
 ]
 
-export default function ContextoPage() {
+function ContextoContent() {
   const searchParams = useSearchParams()
   const tabFromUrl = searchParams.get('tab')
   const [activeTab, setActiveTab] = useState('raiz')
@@ -143,6 +143,14 @@ export default function ContextoPage() {
         </>
       )}
     </div>
+  )
+}
+
+export default function ContextoPage() {
+  return (
+    <Suspense fallback={<div className="space-y-4 max-w-4xl"><h1 className="text-xl font-semibold">Contexto</h1><p className="text-neutral-500">Carregando...</p></div>}>
+      <ContextoContent />
+    </Suspense>
   )
 }
 
